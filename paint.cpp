@@ -23,7 +23,28 @@ int main() {
 
     cout << "Hold left mouse: paint | Click: print position | Q: quit\n";
 
+    int startX = 0;
+    int startY = 0;
+    bool firstPoint = true;
+
     while (display(img, 60)) {
+
+        if (is_mouse_right_pressed()) {
+            Position pos = get_mouse_pos();
+
+            if (pos.x >= 0 && pos.x < img.W && pos.y >= 0 && pos.y < img.H) {
+
+                if (firstPoint == true) {
+                    startX = pos.x;
+                    startY = pos.y;
+                    firstPoint = false;
+                }
+                else {
+                    line(img, startX, startY, pos.x, pos.y, 255, 0, 0);
+                    firstPoint = true;
+                }
+            }
+        }
 
         if (is_key_pressed('G')) {
             grey(img);
