@@ -50,6 +50,10 @@ int main() {
             grey(img);
         }
 
+        if (is_key_pressed('R')) {
+            rectangle(img, 100, 80, 300, 220, 255, 255, 255);
+        }
+
         // is_key_pressed: true only ONCE per key press
         if (is_key_pressed('Q')) {
             close_display();   // display() returns false next time, so the loop ends
