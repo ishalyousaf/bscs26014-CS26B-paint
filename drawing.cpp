@@ -75,3 +75,41 @@ void rectangle(Picture& img, int x1, int y1, int x2, int y2, unsigned char r, un
     line(img, x2, y2, x1, y2, r, g, b); // Bottom
     line(img, x1, y2, x1, y1, r, g, b); // Left
 }
+void circle(Picture& img, int centerX, int centerY, int radius, unsigned char r, unsigned char g, unsigned char b) {
+
+    if (radius < 0) {
+        return;
+    }
+
+    int innerRadius = radius - 1;
+    if (innerRadius < 0) {
+        innerRadius = 0;
+    }
+
+    int y = -radius;
+
+    while (y <= radius) {
+        int x = -radius;
+
+        while (x <= radius) {
+
+            int distance = x * x + y * y;
+
+            if (distance <= radius * radius && distance >= innerRadius * innerRadius) {
+
+                int px = centerX + x;
+                int py = centerY + y;
+
+                if (px >= 0 && px < img.W && py >= 0 && py < img.H) {
+
+                    img.pic[py][px][0] = r;
+                    img.pic[py][px][1] = g;
+                    img.pic[py][px][2] = b;
+                }
+            }
+
+            x++;
+        }
+        y++;
+    }
+}
