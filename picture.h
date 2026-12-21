@@ -32,4 +32,10 @@ red
 
 */
 void line(Picture& img, int x1, int y1, int x2, int y2, unsigned char r, unsigned char g, unsigned char b);
+void grey(Picture& img);
+
+
+
+
+
 #endif // PICTURE_H

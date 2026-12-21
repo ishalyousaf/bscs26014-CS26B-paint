@@ -52,3 +52,23 @@ void line(Picture& img, int x1, int y1, int x2, int y2,
         }
     }
 }
+void grey(Picture& img) {
+    int y = 0;
+
+    while (y < img.H) {
+        int x = 0;
+
+        while (x < img.W) {
+            int average = (img.pic[y][x][0] +
+                img.pic[y][x][1] +
+                img.pic[y][x][2]) / 3;
+
+            img.pic[y][x][0] = average;
+            img.pic[y][x][1] = average;
+            img.pic[y][x][2] = average;
+
+            x++;
+        }
+        y++;
+    }
+}
