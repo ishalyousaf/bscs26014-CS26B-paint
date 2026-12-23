@@ -204,3 +204,67 @@ void Vmirror(Picture& img) {
         y++;
     }
 }
+void leftBorder(Picture& img, int thickness, unsigned char r, unsigned char g, unsigned char b) {
+    int y = 0;
+
+    while (y < img.H) {
+        int x = 0;
+
+        while (x < img.W && x < thickness) {
+            img.pic[y][x][0] = r;
+            img.pic[y][x][1] = g;
+            img.pic[y][x][2] = b;
+            x++;
+        }
+        y++;
+    }
+}
+void rightBorder(Picture& img, int thickness, unsigned char r, unsigned char g, unsigned char b) {
+    int y = 0;
+
+    while (y < img.H) {
+        int x = 0;
+
+        while (x < img.W) {
+            if (x >= img.W - thickness) {
+                img.pic[y][x][0] = r;
+                img.pic[y][x][1] = g;
+                img.pic[y][x][2] = b;
+            }
+            x++;
+        }
+        y++;
+    }
+}
+void topBorder(Picture& img, int thickness, unsigned char r, unsigned char g, unsigned char b) {
+    int y = 0;
+
+    while (y < img.H && y < thickness) {
+        int x = 0;
+
+        while (x < img.W) {
+            img.pic[y][x][0] = r;
+            img.pic[y][x][1] = g;
+            img.pic[y][x][2] = b;
+            x++;
+        }
+        y++;
+    }
+}
+void bottomBorder(Picture& img, int thickness, unsigned char r, unsigned char g, unsigned char b) {
+    int y = 0;
+
+    while (y < img.H) {
+        int x = 0;
+
+        while (x < img.W) {
+            if (y >= img.H - thickness) {
+                img.pic[y][x][0] = r;
+                img.pic[y][x][1] = g;
+                img.pic[y][x][2] = b;
+            }
+            x++;
+        }
+        y++;
+    }
+}

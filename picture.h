@@ -40,5 +40,15 @@ void red(Picture& img);
 void arc(Picture& img, int centerX, int centerY, int dx, int dy, unsigned char r, unsigned char g, unsigned char b);
 void Hmirror(Picture& img);
 void Vmirror(Picture& img);
+void leftBorder(Picture& img, int thickness, unsigned char r, unsigned char g, unsigned char b);
+void rightBorder(Picture& img, int thickness, unsigned char r, unsigned char g, unsigned char b);
+void topBorder(Picture& img, int thickness, unsigned char r, unsigned char g, unsigned char b);
+void bottomBorder(Picture& img, int thickness, unsigned char r, unsigned char g, unsigned char b);
+
+
+
+
+
+
 
 #endif // PICTURE_H
