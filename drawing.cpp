@@ -119,3 +119,18 @@ void triangle(Picture& img, int x1, int y1, int x2, int y2, int x3, int y3, unsi
     line(img, x2, y2, x3, y3, r, g, b);
     line(img, x3, y3, x1, y1, r, g, b);
 }
+void red(Picture& img) {
+    int y = 0;
+
+    while (y < img.H) {
+        int x = 0;
+
+        while (x < img.W) {
+            img.pic[y][x][1] = 0;
+            img.pic[y][x][2] = 0;
+
+            x++;
+        }
+        y++;
+    }
+}
