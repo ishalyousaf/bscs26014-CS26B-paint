@@ -37,8 +37,7 @@ void rectangle(Picture& img, int x1, int y1, int x2, int y2, unsigned char r, un
 void circle(Picture& img, int centerX, int centerY, int radius, unsigned char r, unsigned char g, unsigned char b);
 void triangle(Picture& img, int x1, int y1, int x2, int y2, int x3, int y3, unsigned char r, unsigned char g, unsigned char b);
 void red(Picture& img);
-
-
+void arc(Picture& img, int centerX, int centerY, int dx, int dy, unsigned char r, unsigned char g, unsigned char b);
 
 
 

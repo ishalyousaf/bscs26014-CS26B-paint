@@ -1,5 +1,6 @@
 #include "picture.h"
 #include "helper.h"
+#include <math.h>
 #include <iostream>
 using namespace std;
 
@@ -26,6 +27,9 @@ int main() {
     int startX = 0;
     int startY = 0;
     bool firstPoint = true;
+    int arcX = 0;
+    int arcY = 0;
+    bool firstArcClick = true;
 
     while (display(img, 60)) {
 
@@ -65,6 +69,29 @@ int main() {
         if (is_key_pressed('T')) {
             triangle(img, 200, 50, 100, 220, 300, 220, 255, 0, 0);
         }
+
+        if (is_key_down('A') && is_mouse_left_pressed()) {
+            Position pos = get_mouse_pos();
+
+            if (pos.x >= 0 && pos.x < img.W &&
+                pos.y >= 0 && pos.y < img.H) {
+
+                if (firstArcClick == true) {
+                    arcX = pos.x;
+                    arcY = pos.y;
+                    firstArcClick = false;
+                }
+                else {
+                    int dx = pos.x - arcX;
+                    int dy = pos.y - arcY;
+
+                    arc(img, arcX, arcY, dx, dy, 255, 0, 0);
+
+                    firstArcClick = true;
+                }
+            }
+        }
+
         // is_key_pressed: true only ONCE per key press
         if (is_key_pressed('Q')) {
             close_display();   // display() returns false next time, so the loop ends
@@ -78,7 +105,7 @@ int main() {
         }
 
         // is_mouse_left_down: true in EVERY frame while the button is held
-        if (is_mouse_left_down()) {
+        if (is_mouse_left_down() && !is_key_down('A')) {
             Position pos = get_mouse_pos();
 
             // 5x5 patch (25 pixels around cursor), clamped to image bounds

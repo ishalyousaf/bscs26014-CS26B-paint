@@ -1,5 +1,6 @@
 // Roll number: BSCS26014
 #include "picture.h"
+#include <math.h>
 
 void line(Picture& img, int x1, int y1, int x2, int y2, unsigned char r, unsigned char g, unsigned char b) {
 
@@ -128,6 +129,29 @@ void red(Picture& img) {
         while (x < img.W) {
             img.pic[y][x][1] = 0;
             img.pic[y][x][2] = 0;
+
+            x++;
+        }
+        y++;
+    }
+}
+void arc(Picture& img, int centerX, int centerY, int dx, int dy, unsigned char r, unsigned char g, unsigned char b) {
+
+    int radius = round(sqrt(dx * dx + dy * dy));
+
+    int y = -radius;
+    
+    while (y <= radius) {
+        int x = -radius;
+
+        while (x <= radius) {
+            int distance = x * x + y * y;
+            int direction = x * dx + y * dy;
+
+            if (radius > 0 && distance <= radius * radius && distance >= (radius - 1) * (radius - 1) && direction <= 0) {
+
+                line(img, centerX + x, centerY + y, centerX + x, centerY + y, r, g, b);
+            }
 
             x++;
         }
