@@ -58,6 +58,9 @@ int main() {
             circle(img, 200, 150, 50, 0, 255, 0);
         }
 
+        if (is_key_pressed('T')) {
+            triangle(img, 200, 50, 100, 220, 300, 220, 255, 0, 0);
+        }
         // is_key_pressed: true only ONCE per key press
         if (is_key_pressed('Q')) {
             close_display();   // display() returns false next time, so the loop ends
