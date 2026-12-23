@@ -158,3 +158,49 @@ void arc(Picture& img, int centerX, int centerY, int dx, int dy, unsigned char r
         y++;
     }
 }
+void Hmirror(Picture& img) {
+    int y = 0;
+
+    while (y < img.H) {
+        int x = 0;
+
+        while (x < img.W / 2) {
+            int c = 0;
+
+            while (c < 3) {
+                unsigned char temp = img.pic[y][x][c];
+
+                img.pic[y][x][c] = img.pic[y][img.W - 1 - x][c];
+
+                img.pic[y][img.W - 1 - x][c] = temp;
+
+                c++;
+            }
+            x++;
+        }
+        y++;
+    }
+}
+void Vmirror(Picture& img) {
+    int y = 0;
+
+    while (y < img.H / 2) {
+        int x = 0;
+
+        while (x < img.W) {
+            int c = 0;
+
+            while (c < 3) {
+                unsigned char temp = img.pic[y][x][c];
+
+                img.pic[y][x][c] = img.pic[img.H - 1 - y][x][c];
+
+                img.pic[img.H - 1 - y][x][c] = temp;
+
+                c++;
+            }
+            x++;
+        }
+        y++;
+    }
+}
