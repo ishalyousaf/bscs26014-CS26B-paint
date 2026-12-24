@@ -61,16 +61,19 @@ int main() {
             red(img);
         }
 
-        if (is_key_pressed('R')) {
-            rectangle(img, 100, 80, 300, 220, 255, 255, 255);
+        if (is_key_down('R') && is_mouse_left_pressed()) {
+            Position pos = get_mouse_pos();
+            rectangle(img, pos.x - 50, pos.y - 35, pos.x + 50, pos.y + 35, 255, 255, 255);
         }
 
-        if (is_key_pressed('C')) {
-            circle(img, 200, 150, 50, 0, 255, 0);
+        if (is_key_down('C') && is_mouse_left_pressed()) {
+            Position pos = get_mouse_pos();
+            circle(img, pos.x, pos.y, 50, 255, 255, 255);
         }
 
-        if (is_key_pressed('T')) {
-            triangle(img, 200, 50, 100, 220, 300, 220, 255, 0, 0);
+        if (is_key_down('T') && is_mouse_left_pressed()) {
+            Position pos = get_mouse_pos();
+            triangle(img, pos.x, pos.y - 40, pos.x - 50, pos.y + 40, pos.x + 50, pos.y + 40, 255, 255, 255);
         }
 
         if (is_key_down('A') && is_mouse_left_pressed()) {
@@ -151,6 +154,14 @@ int main() {
             }
         }
 
+        if (is_key_pressed('Y')) {
+            stretch(img, img.W + 50, img.H + 40);
+        }
+
+        if (is_key_pressed('U')) {
+            compress(img, 50, 40);
+        }
+
         if (is_key_pressed('1')) {
             leftBorder(img, 10, 0, 0, 0);
         }
@@ -180,7 +191,7 @@ int main() {
         }
 
         // is_mouse_left_down: true in EVERY frame while the button is held
-        if (is_mouse_left_down() && !is_key_down('A') && !is_key_down('K')) {
+        if (is_mouse_left_down() && !is_key_down('A') && !is_key_down('K') && !is_key_down('R') && !is_key_down('C') && !is_key_down('T')) {
             Position pos = get_mouse_pos();
 
             // 5x5 patch (25 pixels around cursor), clamped to image bounds

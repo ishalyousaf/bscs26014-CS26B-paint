@@ -2,6 +2,8 @@
 #include "picture.h"
 #include <math.h>
 
+Picture tempImg;
+
 void line(Picture& img, int x1, int y1, int x2, int y2, unsigned char r, unsigned char g, unsigned char b) {
 
     int dx = x2 - x1;
@@ -331,5 +333,57 @@ void tint(Picture& img, unsigned char r, unsigned char g, unsigned char b) {
         }
 
         y++;
+    }
+}
+void stretch(Picture& img, int newWidth, int newHeight) {
+    if (newWidth <= 0 || newWidth > 1000 || newHeight <= 0 || newHeight > 1000) {
+        return;
+    }
+
+    int oldWidth = img.W;
+    int oldHeight = img.H;
+
+    int y = 0;
+
+    while (y < newHeight) {
+        int x = 0;
+
+        while (x < newWidth) {
+            int oldX = x * oldWidth / newWidth;
+            int oldY = y * oldHeight / newHeight;
+
+            tempImg.pic[y][x][0] = img.pic[oldY][oldX][0];
+            tempImg.pic[y][x][1] = img.pic[oldY][oldX][1];
+            tempImg.pic[y][x][2] = img.pic[oldY][oldX][2];
+
+            x++;
+        }
+        y++;
+    }
+
+    y = 0;
+
+    while (y < newHeight) {
+        int x = 0;
+
+        while (x < newWidth) {
+            img.pic[y][x][0] = tempImg.pic[y][x][0];
+            img.pic[y][x][1] = tempImg.pic[y][x][1];
+            img.pic[y][x][2] = tempImg.pic[y][x][2];
+
+            x++;
+        }
+        y++;
+    }
+
+    img.W = newWidth;
+    img.H = newHeight;
+}
+void compress(Picture& img, int amountW, int amountH) {
+    int newWidth = img.W - amountW;
+    int newHeight = img.H - amountH;
+
+    if (newWidth > 0 && newHeight > 0) {
+        stretch(img, newWidth, newHeight);
     }
 }
