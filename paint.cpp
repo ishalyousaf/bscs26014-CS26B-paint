@@ -30,6 +30,9 @@ int main() {
     int arcX = 0;
     int arcY = 0;
     bool firstArcClick = true;
+    int cropX1 = 0;
+    int cropY1 = 0;
+    bool firstCropClick = true;
 
     while (display(img, 60)) {
 
@@ -104,6 +107,46 @@ int main() {
             frame(img, 5, 255, 255, 255);
         }
 
+        if (is_key_down('K') && is_mouse_left_pressed()) {
+            Position pos = get_mouse_pos();
+
+            if (pos.x >= 0 && pos.x < img.W &&
+                pos.y >= 0 && pos.y < img.H) {
+
+                if (firstCropClick == true) {
+                    cropX1 = pos.x;
+                    cropY1 = pos.y;
+                    firstCropClick = false;
+                    cout << "First crop corner selected. Click the opposite corner.\n";
+                }
+                else {
+                    int left = cropX1;
+                    int top = cropY1;
+                    int right = pos.x;
+                    int bottom = pos.y;
+
+                    if (right < left) {
+                        int temp = left;
+                        left = right;
+                        right = temp;
+                    }
+
+                    if (bottom < top) {
+                        int temp = top;
+                        top = bottom;
+                        bottom = temp;
+                    }
+
+                    crop(img, left, top,
+                        right - left + 1,
+                        bottom - top + 1);
+
+                    firstCropClick = true;
+                    cout << "Crop complete.\n";
+                }
+            }
+        }
+
         if (is_key_pressed('1')) {
             leftBorder(img, 10, 0, 0, 0);
         }
@@ -133,7 +176,7 @@ int main() {
         }
 
         // is_mouse_left_down: true in EVERY frame while the button is held
-        if (is_mouse_left_down() && !is_key_down('A')) {
+        if (is_mouse_left_down() && !is_key_down('A') && !is_key_down('K')) {
             Position pos = get_mouse_pos();
 
             // 5x5 patch (25 pixels around cursor), clamped to image bounds

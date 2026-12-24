@@ -45,7 +45,7 @@ void rightBorder(Picture& img, int thickness, unsigned char r, unsigned char g, 
 void topBorder(Picture& img, int thickness, unsigned char r, unsigned char g, unsigned char b);
 void bottomBorder(Picture& img, int thickness, unsigned char r, unsigned char g, unsigned char b);
 void frame(Picture& img, int thickness, unsigned char r, unsigned char g, unsigned char b);
-
+void crop(Picture& img, int x, int y, int width, int height);
 
 
 

@@ -291,3 +291,28 @@ void frame(Picture& img, int thickness,
         i++;
     }
 }
+void crop(Picture& img, int x, int y, int width, int height) {
+    if (x < 0 || y < 0) return;
+    if (width <= 0 || height <= 0) return;
+    if (x + width > img.W) return;
+    if (y + height > img.H) return;
+
+    int row = 0;
+
+    while (row < height) {
+        int col = 0;
+
+        while (col < width) {
+            img.pic[row][col][0] = img.pic[y + row][x + col][0];
+            img.pic[row][col][1] = img.pic[y + row][x + col][1];
+            img.pic[row][col][2] = img.pic[y + row][x + col][2];
+
+            col++;
+        }
+
+        row++;
+    }
+
+    img.W = width;
+    img.H = height;
+}
