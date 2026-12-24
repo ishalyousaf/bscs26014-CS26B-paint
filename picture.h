@@ -46,7 +46,7 @@ void topBorder(Picture& img, int thickness, unsigned char r, unsigned char g, un
 void bottomBorder(Picture& img, int thickness, unsigned char r, unsigned char g, unsigned char b);
 void frame(Picture& img, int thickness, unsigned char r, unsigned char g, unsigned char b);
 void crop(Picture& img, int x, int y, int width, int height);
-
+void tint(Picture& img, unsigned char r, unsigned char g, unsigned char b);
 
 
 

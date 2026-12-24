@@ -268,8 +268,7 @@ void bottomBorder(Picture& img, int thickness, unsigned char r, unsigned char g,
         y++;
     }
 }
-void frame(Picture& img, int thickness,
-    unsigned char r, unsigned char g, unsigned char b) {
+void frame(Picture& img, int thickness, unsigned char r, unsigned char g, unsigned char b) {
 
     if (thickness <= 0) {
         return;
@@ -315,4 +314,22 @@ void crop(Picture& img, int x, int y, int width, int height) {
 
     img.W = width;
     img.H = height;
+}
+void tint(Picture& img, unsigned char r, unsigned char g, unsigned char b) {
+
+    int y = 0;
+
+    while (y < img.H) {
+        int x = 0;
+
+        while (x < img.W) {
+            img.pic[y][x][0] = (img.pic[y][x][0] + r) / 2;
+            img.pic[y][x][1] = (img.pic[y][x][1] + g) / 2;
+            img.pic[y][x][2] = (img.pic[y][x][2] + b) / 2;
+
+            x++;
+        }
+
+        y++;
+    }
 }

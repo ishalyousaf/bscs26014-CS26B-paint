@@ -107,6 +107,10 @@ int main() {
             frame(img, 5, 255, 255, 255);
         }
 
+        if (is_key_pressed('I')) {
+            tint(img, 100, 100, 255);
+        }
+
         if (is_key_down('K') && is_mouse_left_pressed()) {
             Position pos = get_mouse_pos();
 
