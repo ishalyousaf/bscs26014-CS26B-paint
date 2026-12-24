@@ -268,3 +268,26 @@ void bottomBorder(Picture& img, int thickness, unsigned char r, unsigned char g,
         y++;
     }
 }
+void frame(Picture& img, int thickness,
+    unsigned char r, unsigned char g, unsigned char b) {
+
+    if (thickness <= 0) {
+        return;
+    }
+
+    int i = 0;
+
+    while (i < thickness) {
+        int x1 = i;
+        int y1 = i;
+        int x2 = img.W - 1 - i;
+        int y2 = img.H - 1 - i;
+
+        if (x1 > x2 || y1 > y2) {
+            break;
+        }
+
+        rectangle(img, x1, y1, x2, y2, r, g, b);
+        i++;
+    }
+}

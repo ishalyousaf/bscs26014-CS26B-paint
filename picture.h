@@ -44,7 +44,7 @@ void leftBorder(Picture& img, int thickness, unsigned char r, unsigned char g, u
 void rightBorder(Picture& img, int thickness, unsigned char r, unsigned char g, unsigned char b);
 void topBorder(Picture& img, int thickness, unsigned char r, unsigned char g, unsigned char b);
 void bottomBorder(Picture& img, int thickness, unsigned char r, unsigned char g, unsigned char b);
-
+void frame(Picture& img, int thickness, unsigned char r, unsigned char g, unsigned char b);
 
 
 

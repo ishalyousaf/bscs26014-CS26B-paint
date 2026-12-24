@@ -100,6 +100,10 @@ int main() {
             Vmirror(img);
         }
 
+        if (is_key_pressed('F')) {
+            frame(img, 5, 255, 255, 255);
+        }
+
         if (is_key_pressed('1')) {
             leftBorder(img, 10, 0, 0, 0);
         }
