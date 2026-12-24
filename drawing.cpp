@@ -387,3 +387,13 @@ void compress(Picture& img, int amountW, int amountH) {
         stretch(img, newWidth, newHeight);
     }
 }
+void scale(Picture& img, int percent) {
+    if (percent <= 0) {
+        return;
+    }
+
+    int newWidth = img.W * percent / 100;
+    int newHeight = img.H * percent / 100;
+
+    stretch(img, newWidth, newHeight);
+}

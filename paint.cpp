@@ -155,11 +155,19 @@ int main() {
         }
 
         if (is_key_pressed('Y')) {
-            stretch(img, img.W + 50, img.H + 40);
+            stretch(img, img.W + 50, img.H);
         }
 
         if (is_key_pressed('U')) {
-            compress(img, 50, 40);
+            stretch(img, img.W, img.H+30);
+        }
+
+        if (is_key_pressed('6')) {
+            compress(img, 50, 0);
+        }
+
+        if (is_key_pressed('7')) {
+            compress(img, 0, 30);
         }
 
         if (is_key_pressed('1')) {
@@ -176,6 +184,14 @@ int main() {
 
         if (is_key_pressed('4')) {
             bottomBorder(img, 10, 0, 0, 0);
+        }
+
+        if (is_key_pressed('8')) {
+            scale(img, 90);
+        }
+
+        if (is_key_pressed('9')) {
+            scale(img, 110);
         }
 
         // is_key_pressed: true only ONCE per key press

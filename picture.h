@@ -49,5 +49,9 @@ void crop(Picture& img, int x, int y, int width, int height);
 void tint(Picture& img, unsigned char r, unsigned char g, unsigned char b);
 void stretch(Picture& img, int newWidth, int newHeight);
 void compress(Picture& img, int amountW, int amountH);
+void scale(Picture& img, int percent);
+
+
+
 
 #endif // PICTURE_H
