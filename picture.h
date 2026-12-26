@@ -51,7 +51,7 @@ void stretch(Picture& img, int newWidth, int newHeight);
 void compress(Picture& img, int amountW, int amountH);
 void scale(Picture& img, int percent);
 void text(Picture& img, int x, int y, const char message[], int size, unsigned char r, unsigned char g, unsigned char b);
-
+int read_number();
 
 
 #endif // PICTURE_H

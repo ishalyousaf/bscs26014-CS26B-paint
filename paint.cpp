@@ -1,6 +1,7 @@
 #include "picture.h"
 #include "helper.h"
 #include <math.h>
+#include "raylib.h"
 #include <iostream>
 using namespace std;
 
@@ -36,6 +37,9 @@ int main() {
 
     char message[100] = "";
     bool textPlaced = false;
+
+    int numberToDraw = 0;
+    bool numberReady = false;
 
     while (display(img, 60)) {
 
@@ -205,7 +209,20 @@ int main() {
         if (message[0] != '\0' && is_mouse_left_pressed()) {
             Position pos = get_mouse_pos();
             text(img, pos.x, pos.y, message, 20, 0, 0, 0);
+            message[0] = '\0';
             textPlaced = true;
+        }
+
+        if (is_key_pressed('N')) {
+            numberToDraw = read_number();
+            numberReady = true;
+        }
+
+        if (numberReady && is_mouse_left_pressed()) {
+            Position pos = get_mouse_pos();
+            text(img, pos.x, pos.y, TextFormat("%d", numberToDraw), 20, 0, 0, 0);
+            textPlaced = true;
+            numberReady = false;
         }
 
         // is_key_pressed: true only ONCE per key press
@@ -240,6 +257,9 @@ int main() {
                 }
                 dy++;
             }
+        }
+        if (textPlaced && !is_mouse_left_down()) {
+            textPlaced = false;
         }
     }
 

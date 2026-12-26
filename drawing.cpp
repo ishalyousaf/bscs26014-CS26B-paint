@@ -2,6 +2,8 @@
 #include "picture.h"
 #include <math.h>
 #include "raylib.h"
+#include <iostream>
+using namespace std;
 
 Picture tempImg;
 
@@ -438,4 +440,13 @@ void text(Picture& img, int x, int y, const char message[], int size, unsigned c
     }
 
     UnloadImage(tempImage);
+}
+int read_number() {
+    int number;
+
+    cout << "Type a number and press Enter: ";
+    cin >> number;
+    cin.ignore();
+
+    return number;
 }
