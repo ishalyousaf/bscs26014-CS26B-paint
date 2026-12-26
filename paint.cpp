@@ -34,6 +34,9 @@ int main() {
     int cropY1 = 0;
     bool firstCropClick = true;
 
+    char message[100] = "";
+    bool textPlaced = false;
+
     while (display(img, 60)) {
 
         if (is_mouse_right_pressed()) {
@@ -91,7 +94,7 @@ int main() {
                     int dx = pos.x - arcX;
                     int dy = pos.y - arcY;
 
-                    arc(img, arcX, arcY, dx, dy, 255, 0, 0);
+                    arc(img, arcX, arcY, dx, dy, 255, 255, 255);
 
                     firstArcClick = true;
                 }
@@ -194,6 +197,17 @@ int main() {
             scale(img, 110);
         }
 
+        if (is_key_pressed('P')) {
+            cout << "Type text and press Enter: ";
+            cin.getline(message, 100);
+        }
+
+        if (message[0] != '\0' && is_mouse_left_pressed()) {
+            Position pos = get_mouse_pos();
+            text(img, pos.x, pos.y, message, 20, 0, 0, 0);
+            textPlaced = true;
+        }
+
         // is_key_pressed: true only ONCE per key press
         if (is_key_pressed('Q')) {
             close_display();   // display() returns false next time, so the loop ends
@@ -207,7 +221,7 @@ int main() {
         }
 
         // is_mouse_left_down: true in EVERY frame while the button is held
-        if (is_mouse_left_down() && !is_key_down('A') && !is_key_down('K') && !is_key_down('R') && !is_key_down('C') && !is_key_down('T')) {
+        if (is_mouse_left_down() && !textPlaced && !is_key_down('A') && !is_key_down('K') && !is_key_down('R') && !is_key_down('C') && !is_key_down('T')) {
             Position pos = get_mouse_pos();
 
             // 5x5 patch (25 pixels around cursor), clamped to image bounds

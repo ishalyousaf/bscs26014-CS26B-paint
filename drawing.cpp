@@ -1,6 +1,7 @@
 // Roll number: BSCS26014
 #include "picture.h"
 #include <math.h>
+#include "raylib.h"
 
 Picture tempImg;
 
@@ -396,4 +397,45 @@ void scale(Picture& img, int percent) {
     int newHeight = img.H * percent / 100;
 
     stretch(img, newWidth, newHeight);
+}
+void text(Picture& img, int x, int y, const char message[], int size, unsigned char r, unsigned char g, unsigned char b) {
+    Image tempImage = GenImageColor(img.W, img.H, BLACK);
+    Color* pixels = (Color*)tempImage.data;
+
+    int py = 0;
+    while (py < img.H) {
+        int px = 0;
+        while (px < img.W) {
+            int index = py * img.W + px;
+
+            pixels[index] = Color{
+                img.pic[py][px][0],
+                img.pic[py][px][1],
+                img.pic[py][px][2],
+                255
+            };
+
+            px++;
+        }
+        py++;
+    }
+
+    ImageDrawText(&tempImage, message, x, y, size, Color{ r, g, b, 255 });
+
+    py = 0;
+    while (py < img.H) {
+        int px = 0;
+        while (px < img.W) {
+            int index = py * img.W + px;
+
+            img.pic[py][px][0] = pixels[index].r;
+            img.pic[py][px][1] = pixels[index].g;
+            img.pic[py][px][2] = pixels[index].b;
+
+            px++;
+        }
+        py++;
+    }
+
+    UnloadImage(tempImage);
 }
