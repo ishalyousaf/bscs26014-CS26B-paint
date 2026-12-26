@@ -52,6 +52,10 @@ void compress(Picture& img, int amountW, int amountH);
 void scale(Picture& img, int percent);
 void text(Picture& img, int x, int y, const char message[], int size, unsigned char r, unsigned char g, unsigned char b);
 int read_number();
-
+void shape(Picture& img, int x, int y, char type);
+void load_image(Picture& img, const char fileName[]);
+void save_undo(Picture& img);
+void undo(Picture& img);
+void redo(Picture& img);
 
 #endif // PICTURE_H

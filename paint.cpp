@@ -43,6 +43,14 @@ int main() {
 
     while (display(img, 60)) {
 
+        if (is_key_pressed('Z')) {
+            undo(img);
+        }
+
+        if (is_key_pressed('X')) {
+            redo(img);
+        }
+
         if (is_mouse_right_pressed()) {
             Position pos = get_mouse_pos();
 
@@ -54,21 +62,24 @@ int main() {
                     firstPoint = false;
                 }
                 else {
-                    line(img, startX, startY, pos.x, pos.y, 255, 0, 0);
+                    save_undo(img);
+                    line(img, startX, startY, pos.x, pos.y, 255, 255, 255);
                     firstPoint = true;
                 }
             }
         }
 
         if (is_key_pressed('G')) {
+            save_undo(img);
             grey(img);
         }
 
         if (is_key_pressed('D')) {
+            save_undo(img);
             red(img);
         }
 
-        if (is_key_down('R') && is_mouse_left_pressed()) {
+       /* if (is_key_down('R') && is_mouse_left_pressed()) {
             Position pos = get_mouse_pos();
             rectangle(img, pos.x - 50, pos.y - 35, pos.x + 50, pos.y + 35, 255, 255, 255);
         }
@@ -81,6 +92,23 @@ int main() {
         if (is_key_down('T') && is_mouse_left_pressed()) {
             Position pos = get_mouse_pos();
             triangle(img, pos.x, pos.y - 40, pos.x - 50, pos.y + 40, pos.x + 50, pos.y + 40, 255, 255, 255);
+        }*/
+        if (is_key_down('R') && is_mouse_left_pressed()) {
+            Position pos = get_mouse_pos();
+            save_undo(img);
+            shape(img, pos.x, pos.y, 'R');
+        }
+
+        if (is_key_down('C') && is_mouse_left_pressed()) {
+            Position pos = get_mouse_pos();
+            save_undo(img);
+            shape(img, pos.x, pos.y, 'C');
+        }
+
+        if (is_key_down('T') && is_mouse_left_pressed()) {
+            Position pos = get_mouse_pos();
+            save_undo(img);
+            shape(img, pos.x, pos.y, 'T');
         }
 
         if (is_key_down('A') && is_mouse_left_pressed()) {
@@ -98,6 +126,7 @@ int main() {
                     int dx = pos.x - arcX;
                     int dy = pos.y - arcY;
 
+                    save_undo(img);
                     arc(img, arcX, arcY, dx, dy, 255, 255, 255);
 
                     firstArcClick = true;
@@ -106,18 +135,27 @@ int main() {
         }
 
         if (is_key_pressed('H')) {
+            save_undo(img);
             Hmirror(img);
         }
 
         if (is_key_pressed('V')) {
+            save_undo(img);
             Vmirror(img);
         }
 
         if (is_key_pressed('F')) {
+            save_undo(img);
             frame(img, 5, 255, 255, 255);
         }
 
+        if (is_key_pressed('L')) {
+            save_undo(img);
+            load_image(img, "Image.png");
+        }
+
         if (is_key_pressed('I')) {
+            save_undo(img);
             tint(img, 100, 100, 255);
         }
 
@@ -150,7 +188,7 @@ int main() {
                         top = bottom;
                         bottom = temp;
                     }
-
+                    save_undo(img);
                     crop(img, left, top,
                         right - left + 1,
                         bottom - top + 1);
@@ -162,42 +200,52 @@ int main() {
         }
 
         if (is_key_pressed('Y')) {
+            save_undo(img);
             stretch(img, img.W + 50, img.H);
         }
 
         if (is_key_pressed('U')) {
+            save_undo(img);
             stretch(img, img.W, img.H+30);
         }
 
         if (is_key_pressed('6')) {
+            save_undo(img);
             compress(img, 50, 0);
         }
 
         if (is_key_pressed('7')) {
+            save_undo(img);
             compress(img, 0, 30);
         }
 
         if (is_key_pressed('1')) {
+            save_undo(img);
             leftBorder(img, 10, 0, 0, 0);
         }
 
         if (is_key_pressed('2')) {
+            save_undo(img);
             rightBorder(img, 10, 0, 0, 0);
         }
 
         if (is_key_pressed('3')) {
+            save_undo(img);
             topBorder(img, 10, 0, 0, 0);
         }
 
         if (is_key_pressed('4')) {
+            save_undo(img);
             bottomBorder(img, 10, 0, 0, 0);
         }
 
         if (is_key_pressed('8')) {
+            save_undo(img);
             scale(img, 90);
         }
 
         if (is_key_pressed('9')) {
+            save_undo(img);
             scale(img, 110);
         }
 
@@ -208,6 +256,7 @@ int main() {
 
         if (message[0] != '\0' && is_mouse_left_pressed()) {
             Position pos = get_mouse_pos();
+            save_undo(img);
             text(img, pos.x, pos.y, message, 20, 0, 0, 0);
             message[0] = '\0';
             textPlaced = true;
@@ -220,6 +269,7 @@ int main() {
 
         if (numberReady && is_mouse_left_pressed()) {
             Position pos = get_mouse_pos();
+            save_undo(img);
             text(img, pos.x, pos.y, TextFormat("%d", numberToDraw), 20, 0, 0, 0);
             textPlaced = true;
             numberReady = false;
@@ -236,7 +286,9 @@ int main() {
             cout << "Clicked at " << pos.x << ", " << pos.y
                 << " after " << get_time() << " seconds\n";
         }
-
+        if (is_mouse_left_pressed() && message[0] == '\0' && !numberReady &&  !is_key_down('A') && !is_key_down('K') && !is_key_down('R') && !is_key_down('C') && !is_key_down('T')) {
+            save_undo(img);
+        }
         // is_mouse_left_down: true in EVERY frame while the button is held
         if (is_mouse_left_down() && !textPlaced && !is_key_down('A') && !is_key_down('K') && !is_key_down('R') && !is_key_down('C') && !is_key_down('T')) {
             Position pos = get_mouse_pos();

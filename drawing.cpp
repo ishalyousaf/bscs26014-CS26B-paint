@@ -125,6 +125,19 @@ void triangle(Picture& img, int x1, int y1, int x2, int y2, int x3, int y3, unsi
     line(img, x2, y2, x3, y3, r, g, b);
     line(img, x3, y3, x1, y1, r, g, b);
 }
+void shape(Picture& img, int x, int y, char type) {
+    if (type == 'R') {
+        rectangle(img, x - 50, y - 35, x + 50, y + 35, 255, 255, 255);
+    }
+
+    if (type == 'C') {
+        circle(img, x, y, 50, 255, 255, 255);
+    }
+
+    if (type == 'T') {
+        triangle(img, x, y - 40, x - 50, y + 40, x + 50, y + 40, 255, 255, 255);
+    }
+}
 void red(Picture& img) {
     int y = 0;
 
@@ -449,4 +462,59 @@ int read_number() {
     cin.ignore();
 
     return number;
+}
+void load_image(Picture& img, const char fileName[]) {
+    Image source = LoadImage(fileName);
+
+    if (source.data==0) {
+        return;
+    }
+
+    ImageResize(&source, img.W, img.H);
+
+    int y = 0;
+    while (y < img.H) {
+        int x = 0;
+        while (x < img.W) {
+            Color pixel = GetImageColor(source, x, y);
+
+            img.pic[y][x][0] = pixel.r;
+            img.pic[y][x][1] = pixel.g;
+            img.pic[y][x][2] = pixel.b;
+
+            x++;
+        }
+        y++;
+    }
+
+    UnloadImage(source);
+}
+
+Picture undoPicture;
+Picture redoPicture;
+bool hasUndo = false;
+bool hasRedo = false;
+
+void save_undo(Picture& img) {
+    undoPicture = img;
+    hasUndo = true;
+    hasRedo = false;
+}
+
+void undo(Picture& img) {
+    if (hasUndo) {
+        redoPicture = img;
+        img = undoPicture;
+        hasUndo = false;
+        hasRedo = true;
+    }
+}
+
+void redo(Picture& img) {
+    if (hasRedo) {
+        undoPicture = img;
+        img = redoPicture;
+        hasUndo = true;
+        hasRedo = false;
+    }
 }
