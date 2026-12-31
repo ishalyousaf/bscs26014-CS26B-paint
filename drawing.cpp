@@ -125,17 +125,18 @@ void triangle(Picture& img, int x1, int y1, int x2, int y2, int x3, int y3, unsi
     line(img, x2, y2, x3, y3, r, g, b);
     line(img, x3, y3, x1, y1, r, g, b);
 }
-void shape(Picture& img, int x, int y, char type) {
+void shape(Picture& img, int x, int y, char type,int size) {
     if (type == 'R') {
-        rectangle(img, x - 50, y - 35, x + 50, y + 35, 255, 255, 255);
+        int height = size / 2;
+        rectangle(img, x - size, y - height, x + size, y + height, 255, 255, 255);
     }
 
     if (type == 'C') {
-        circle(img, x, y, 50, 255, 255, 255);
+        circle(img, x, y, size, 255, 255, 255);
     }
 
     if (type == 'T') {
-        triangle(img, x, y - 40, x - 50, y + 40, x + 50, y + 40, 255, 255, 255);
+        triangle(img, x, y - size, x - size, y + size, x + size, y + size, 255, 255, 255);
     }
 }
 void red(Picture& img) {

@@ -1,3 +1,4 @@
+//BSCS26014
 #include "picture.h"
 #include "helper.h"
 #include <math.h>
@@ -79,36 +80,25 @@ int main() {
             red(img);
         }
 
-       /* if (is_key_down('R') && is_mouse_left_pressed()) {
-            Position pos = get_mouse_pos();
-            rectangle(img, pos.x - 50, pos.y - 35, pos.x + 50, pos.y + 35, 255, 255, 255);
-        }
-
-        if (is_key_down('C') && is_mouse_left_pressed()) {
-            Position pos = get_mouse_pos();
-            circle(img, pos.x, pos.y, 50, 255, 255, 255);
-        }
-
-        if (is_key_down('T') && is_mouse_left_pressed()) {
-            Position pos = get_mouse_pos();
-            triangle(img, pos.x, pos.y - 40, pos.x - 50, pos.y + 40, pos.x + 50, pos.y + 40, 255, 255, 255);
-        }*/
         if (is_key_down('R') && is_mouse_left_pressed()) {
             Position pos = get_mouse_pos();
+            int size = read_number();
             save_undo(img);
-            shape(img, pos.x, pos.y, 'R');
+            shape(img, pos.x, pos.y, 'R', size);
         }
 
         if (is_key_down('C') && is_mouse_left_pressed()) {
             Position pos = get_mouse_pos();
+            int size = read_number();
             save_undo(img);
-            shape(img, pos.x, pos.y, 'C');
+            shape(img, pos.x, pos.y, 'C', size);
         }
 
         if (is_key_down('T') && is_mouse_left_pressed()) {
             Position pos = get_mouse_pos();
+            int size = read_number();
             save_undo(img);
-            shape(img, pos.x, pos.y, 'T');
+            shape(img, pos.x, pos.y, 'T', size);
         }
 
         if (is_key_down('A') && is_mouse_left_pressed()) {
@@ -151,7 +141,7 @@ int main() {
 
         if (is_key_pressed('L')) {
             save_undo(img);
-            load_image(img, "Image.png");
+            load_image(img, "Image.bmp");
         }
 
         if (is_key_pressed('I')) {
