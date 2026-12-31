@@ -123,15 +123,35 @@ will lose these marks.
 
 **How to use my program (controls):**
 
-- 
+- Right click at 2 points and a straight line will draw there
+- press G key and the image will turn grey
+- press D key and image will turn red
+- hold R key and left click, a message will appear, enter the size there and rectangle of that size will appear
+- hold C key and left click, a message will appear, enter the size there and circle of that size will appear
+- hold T key and left click, a message will appear, enter the size there and triangle of that size will appear
+- hold A key and left click, that will be the center point then click again at any point, arc of that size will draw in the direction of pointer
+- click H key for horizontal mirroring and V for vertical mirroring
+- click 1 for left border, 2 for right border, 3 for top border, 4 for bottom border
+- click F for a white frame
+- hold K key and left click at 2 different points, image will be cropped to that size
+- click I key for tint feature
+- click Y key for horizontal stretch and U for vertical stretch
+- click 6 for horizontal compression and 7 for vertical compression
+- click 9 for increased scaling and 8 for decreased scaling
+- click P key, a message will appear, type your text there, then click at any point, that text will show there
+- click N key, a message will appear, type your number there, then click at any point, that number will show there
+- click Z key for undo and X key for redo
+- click L key and an image will appear 
 
 **Features that work:**
 
-- 
+- all the above features work
 
 **Extra features (bonus):**
 
-- 
+- I have added undo and redo feature
+- I have also added compression feature, separate for horizontal and vertical
+- I have also added separate (horizontal and vertical) stretch and mirroring feature
 
 **Known problems / things that do not work:**
 
